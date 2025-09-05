@@ -1,4 +1,6 @@
 import ProductCard from "./ProductCard";
+import Poster from "./Poster";
+import MojitoCard from "./MojitoCard";
 import chocolateCupcake from "@/assets/chocolate-cupcake.jpg";
 import cheesecake from "@/assets/cheesecake.jpg";
 import tiramisu from "@/assets/tiramisu.jpg";
@@ -57,6 +59,9 @@ const ProductGrid = () => {
     },
   ];
 
+  const firstRowProducts = products.slice(0, 3);
+  const secondRowProducts = products.slice(3);
+
   return (
     <section id="products" className="py-20 bg-background">
       <div className="container">
@@ -70,7 +75,16 @@ const ProductGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product) => (
+          {firstRowProducts.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
+          <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <Poster />
+              <MojitoCard />
+              <MojitoCard />
+              <MojitoCard />
+          </div>
+          {secondRowProducts.map((product) => (
             <ProductCard key={product.id} {...product} />
           ))}
         </div>

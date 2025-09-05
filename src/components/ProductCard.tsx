@@ -2,6 +2,7 @@ import { Star, ShoppingCart } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Card, CardContent } from "./ui/card";
+import { H3 } from "./ui/typography";
 
 interface ProductCardProps {
   id: string;
@@ -46,9 +47,9 @@ const ProductCard = ({
             className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
           />
           
-          {/* Availability Badge */}
+          {/* Availability Badge - a 14px x 14px square with slightly rounded corners */}
           <div className="absolute top-3 right-3">
-            <div className="w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-sm"></div>
+            <div className="w-3.5 h-3.5 bg-green-500 border-2 border-white shadow-sm" style={{ borderRadius: '4px' }}></div>
           </div>
           
           {/* Customizable Badge */}
@@ -62,9 +63,9 @@ const ProductCard = ({
         {/* Content */}
         <div className="p-4 space-y-3">
           {/* Title */}
-          <h3 className="font-semibold text-lg text-card-foreground group-hover:text-primary transition-colors">
+          <H3 className="text-card-foreground group-hover:text-primary transition-colors">
             {name}
-          </h3>
+          </H3>
 
           {/* Rating */}
           <div className="flex items-center gap-1">
@@ -87,18 +88,18 @@ const ProductCard = ({
           {/* Action Buttons */}
           <div className="flex gap-2">
             <Button 
+              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+              size="sm"
+            >
+              Buy Now
+            </Button>
+            <Button 
               variant="outline"
               className="flex-1 border-primary text-primary hover:bg-primary hover:text-primary-foreground"
               size="sm"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
               Add to Cart
-            </Button>
-            <Button 
-              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
-              size="sm"
-            >
-              Buy Now
             </Button>
           </div>
         </div>

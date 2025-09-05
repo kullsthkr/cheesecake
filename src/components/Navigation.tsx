@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ShoppingCart, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
+import { H2 } from "./ui/typography";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,7 +22,7 @@ const Navigation = () => {
           <div className="w-8 h-8 bg-gradient-to-br from-primary to-bakery-brown rounded-full flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-sm">B</span>
           </div>
-          <span className="text-xl font-bold text-bakery-brown">Bella Bakes</span>
+          <H2 className="text-2xl font-bold tracking-tight text-bakery-brown border-none pb-0">Bella Bakes</H2>
         </div>
 
         {/* Desktop Navigation */}
