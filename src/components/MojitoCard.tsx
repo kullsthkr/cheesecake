@@ -1,17 +1,26 @@
 
-import mojitoImage from "@/assets/tiramisu.jpg";
+import { FC } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const MojitoCard = () => {
+interface MojitoCardProps {
+  name: string;
+  price: number;
+  image: string;
+}
+
+const MojitoCard: FC<MojitoCardProps> = ({ name, price, image }) => {
   return (
-    <div className="bg-[#E0A75E] rounded-lg shadow-lg overflow-hidden text-center p-6 flex flex-col items-center">
-      <h3 className="text-2xl font-bold text-white mb-4">Mojito</h3>
-      <div className="relative mb-4">
-        <img src={mojitoImage} alt="Mojito" className="rounded-full w-32 h-32 object-cover" />
-        <div className="absolute top-0 right-0 bg-red-600 text-white font-bold rounded-full w-12 h-12 flex items-center justify-center">
-          199
+    <Card className="bg-[#ddc3ac] border-none rounded-2xl text-center shadow-lg w-full">
+      <CardHeader className="pt-8 pb-4">
+        <CardTitle className="text-5xl font-serif text-[#6a4f4b]">{name}</CardTitle>
+      </CardHeader>
+      <CardContent className="relative flex justify-center items-center pb-8">
+        <img src={image} alt={name} className="w-80 h-80 object-contain drop-shadow-lg" />
+        <div className="absolute top-16 right-20 bg-[#8B4513] text-white py-2 px-6 rounded-md transform rotate-[15deg]">
+          <span className="text-xl font-bold">{price}</span>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };
 

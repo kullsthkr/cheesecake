@@ -1,101 +1,93 @@
-import ProductCard from "./ProductCard";
+
+import { FC } from "react";
 import Poster from "./Poster";
 import MojitoCard from "./MojitoCard";
-import chocolateCupcake from "@/assets/chocolate-cupcake.jpg";
-import cheesecake from "@/assets/cheesecake.jpg";
-import tiramisu from "@/assets/tiramisu.jpg";
+import CheesecakeCard from "./CheesecakeCard";
+import posterImage from "@/assets/cheesecake.jpg";
+import mojitoImage from "@/assets/tiramisu.jpg";
+import cheesecakeImage from "@/assets/cheesecake.jpg";
 
-const ProductGrid = () => {
-  const products = [
+const ProductGrid: FC = () => {
+  const posterData = {
+    title: "Blueberry cheesecake",
+    description:
+      "A luscious blueberry cheesecake with a buttery graham cracker crust, creamy and rich cheese filling, and a vibrant blueberry topping. Each bite blends velvety sweetness with a hint of tang, complemented by bursts of juicy berries, creating a perfect balance of flavor and texture for dessert lovers.",
+    tags: ["dessert", "buttery", "tangy", "creamy", "cheesecake"],
+    image: posterImage,
+  };
+
+  const mojitoData = {
+    name: "Mojito",
+    price: 199,
+    image: mojitoImage,
+  };
+
+  const cheesecakeData = [
     {
-      id: "1",
-      name: "Chocolate Mousse Cupcake",
-      price: 150,
-      originalPrice: 180,
-      rating: 4.8,
-      image: chocolateCupcake,
-      isCustomizable: true,
+      name: "Candy Meadow Cupcake",
+      price: 120.0,
+      originalPrice: 150.0,
+      rating: 4.5,
+      reviews: "Corner Swan Klat",
+      image: cheesecakeImage,
     },
     {
-      id: "2",
-      name: "Blueberry Cheesecake",
-      price: 320,
-      rating: 4.9,
-      image: cheesecake,
-      isCustomizable: true,
+      name: "Candy Meadow Cupcake",
+      price: 120.0,
+      originalPrice: 150.0,
+      rating: 4.5,
+      reviews: "Corner Swan Klat",
+      image: cheesecakeImage,
     },
     {
-      id: "3",
-      name: "Classic Tiramisu",
-      price: 280,
-      rating: 4.7,
-      image: tiramisu,
-      isCustomizable: false,
+      name: "Candy Meadow Cupcake",
+      price: 120.0,
+      originalPrice: 150.0,
+      rating: 4.5,
+      reviews: "Corner Swan Klat",
+      image: cheesecakeImage,
     },
     {
-      id: "4",
-      name: "Red Velvet Cupcake",
-      price: 165,
-      rating: 4.6,
-      image: chocolateCupcake,
-      isCustomizable: true,
-    },
-    {
-      id: "5",
-      name: "Strawberry Cheesecake",
-      price: 340,
-      originalPrice: 380,
-      rating: 4.9,
-      image: cheesecake,
-      isCustomizable: true,
-    },
-    {
-      id: "6",
-      name: "Coffee Tiramisu",
-      price: 300,
-      rating: 4.8,
-      image: tiramisu,
-      isCustomizable: false,
+      name: "Candy Meadow Cupcake",
+      price: 120.0,
+      originalPrice: 150.0,
+      rating: 4.5,
+      reviews: "Corner Swan Klat",
+      image: cheesecakeImage,
     },
   ];
 
-  const firstRowProducts = products.slice(0, 3);
-  const secondRowProducts = products.slice(3);
-
   return (
-    <section id="products" className="py-20 bg-background">
-      <div className="container">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-bakery-brown mb-4">
-            Our Sweet Collection
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Discover our handpicked selection of artisanal desserts, each crafted with premium ingredients and boundless creativity.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {firstRowProducts.map((product) => (
-            <ProductCard key={product.id} {...product} />
-          ))}
-          <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Poster />
-              <MojitoCard />
-              <MojitoCard />
-              <MojitoCard />
-          </div>
-          {secondRowProducts.map((product) => (
-            <ProductCard key={product.id} {...product} />
-          ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <button className="text-primary hover:text-primary/80 font-medium text-lg transition-colors">
-            View All Products →
-          </button>
-        </div>
+    <div>
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-bold">Our Cheesecake</h2>
+        <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+        To craft a heavenly, creamy, homemade cheesecakes that blend quality, affordability, and joy-bringing a slice of happiness to every heart, one slice at a time.
+        </p>
       </div>
-    </section>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-24 justify-items-center">
+        {cheesecakeData.map((cheesecake, index) => (
+          <CheesecakeCard key={index} {...cheesecake} />
+        ))}
+      </div>
+
+      <div className="mb-24">
+        <Poster {...posterData} />
+      </div>
+        
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24 justify-items-center">
+        <MojitoCard {...mojitoData} />
+        <MojitoCard {...mojitoData} />
+      </div>
+
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+        {cheesecakeData.map((cheesecake, index) => (
+          <CheesecakeCard key={index} {...cheesecake} />
+        ))}
+      </div>
+    </div>
   );
 };
 

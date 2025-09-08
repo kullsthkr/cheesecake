@@ -1,3 +1,4 @@
+
 import { H1, Lead } from "./ui/typography";
 import { Button } from "./ui/button";
 
@@ -10,8 +11,8 @@ const HeroSection = () => {
       <div className="container">
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
           <div className="text-center md:text-left">
-            <H1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-              Our Delicious <span className="text-primary">Creations</span>
+            <H1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-bakery-brown text-right">
+              Where Every Bite Tells a Sweet Story
             </H1>
             <Lead className="mt-6 text-lg sm:text-xl">
               Indulge in handcrafted desserts made with love. From rich chocolate
